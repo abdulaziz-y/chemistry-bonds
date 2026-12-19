@@ -1,41 +1,21 @@
-/* ============================================================
-   DIN Next LT Arabic — العائلة الكاملة (7 أوزان)
-   ============================================================ */
-@font-face{
-  font-family:'DIN Next LT Arabic';
-  src:url('fonts/ArbFONTS-DINNextLTArabic-UltraLight-3.ttf') format('truetype');
-  font-weight:200; font-style:normal; font-display:swap;
+/* خطان محليان مختاران من الخطوط المرفقة؛ المسارات نسبية إلى ملف CSS. */
+@font-face {
+  font-family: 'Ariam DIN Next';
+  src: url('../fonts/DINNextLTArabic-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
 }
-@font-face{
-  font-family:'DIN Next LT Arabic';
-  src:url('fonts/ArbFONTS-DINNEXTLTARABIC-LIGHT-1.ttf') format('truetype');
-  font-weight:300; font-style:normal; font-display:swap;
+@font-face {
+  font-family: 'Ariam DIN Next';
+  src: url('../fonts/DINNextLTArabic-Black.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
 }
-@font-face{
-  font-family:'DIN Next LT Arabic';
-  src:url('fonts/ArbFONTS-DINNextLTArabic-Regular-4.ttf') format('truetype');
-  font-weight:400; font-style:normal; font-display:swap;
-}
-@font-face{
-  font-family:'DIN Next LT Arabic';
-  src:url('fonts/ArbFONTS-DINNextLTArabic-Medium-3.ttf') format('truetype');
-  font-weight:500; font-style:normal; font-display:swap;
-}
-@font-face{
-  font-family:'DIN Next LT Arabic';
-  src:url('fonts/ArbFONTS-DINNextLTArabic-Bold-4.ttf') format('truetype');
-  font-weight:700; font-style:normal; font-display:swap;
-}
-@font-face{
-  font-family:'DIN Next LT Arabic';
-  src:url('fonts/ArbFONTS-DINNextLTArabic-Heavy-1.ttf') format('truetype');
-  font-weight:800; font-style:normal; font-display:swap;
-}
-@font-face{
-  font-family:'DIN Next LT Arabic';
-  src:url('fonts/ArbFONTS-DINNextLTArabic-Black-4.ttf') format('truetype');
-  font-weight:900; font-style:normal; font-display:swap;
-}
+
+
+
 
 :root{
   --green:#065952;--green2:#0c756b;--gold:#bd9540;--gold2:#ead7a7;
@@ -44,8 +24,8 @@
   --line:rgba(11,29,51,.11);--shadow:0 22px 60px rgba(11,29,51,.14);
   --xl:30px;--lg:22px;
 
-  --font-body:'DIN Next LT Arabic','Segoe UI',Tahoma,sans-serif;
-  --font-heading:'DIN Next LT Arabic','Segoe UI',Tahoma,sans-serif;
+  --font-body:'Ariam DIN Next','DIN Next LT Arabic','Segoe UI',Tahoma,sans-serif;
+  --font-heading:'Ariam DIN Next','DIN Next LT Arabic','Segoe UI',Tahoma,sans-serif;
 }
 
 * {
@@ -271,7 +251,7 @@ button:focus-visible {
 
 .quick-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
   margin-top: 18px
 }
@@ -1325,6 +1305,16 @@ button:focus-visible {
 .nav-item i {
   font-size: 1.05rem;
   transition: .25s
+}
+
+@media (max-width: 420px) {
+  .bottom-nav .nav-item {
+    min-width: 0;
+    padding-inline: 0;
+    font-size: clamp(.51rem, 2.55vw, .68rem)
+  }
+
+  .bottom-nav .nav-item span { white-space: nowrap }
 }
 
 .nav-item.active,
@@ -2625,7 +2615,7 @@ button:focus-visible {
 
 .atom-activity-tabs {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
   margin: 0 0 16px;
   padding: 8px;
@@ -3780,7 +3770,7 @@ button:focus-visible {
 }
 
 .nuclear-track svg text {
-  font-family: Tahoma, Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: 11px;
   fill: var(--navy)
 }
@@ -4648,3 +4638,361 @@ h1,h2,h3,h4,h5,h6{
 /* ===== تنظيف letter-spacing السلبي السابق ===== */
 .hero h2,
 .eyebrow{letter-spacing:0 !important;}
+/* Focused enhancements only */
+.panel-footer-controls .control-buttons,.atom-xr-controls .xr-pair{direction:rtl!important;display:flex;align-items:center;justify-content:center;gap:4px}
+.panel-footer-controls .control-buttons button,.atom-xr-controls .xr-pair button{display:grid!important;place-items:center!important;line-height:1!important;text-align:center!important;padding:0!important;flex-shrink:0!important;font-family:Arial,sans-serif;font-size:17px!important}
+.atom-xr-controls .xr-pair button{min-width:34px;min-height:34px}
+.periodic-wrap.periodic-expanded .periodic{aspect-ratio:18/10.2!important;}
+.periodic-wrap.periodic-expanded .element-cell{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;line-height:1!important;}
+.periodic-wrap.periodic-expanded .element-cell b{font-size:clamp(5px,1.7vw,11px)!important;line-height:1!important;white-space:nowrap}
+.periodic-wrap.periodic-expanded .element-cell .tile-z,.periodic-wrap.periodic-expanded .element-cell .tile-a{display:block;font-size:clamp(3px,.85vw,6px)!important;line-height:1.04!important;color:#677584;font-weight:500;white-space:nowrap}
+.periodic-wrap.periodic-expanded .element-cell.active .tile-z,.periodic-wrap.periodic-expanded .element-cell.active .tile-a{color:var(--navy)}
+.tile-legend{font-size:.72rem!important;margin:6px 0 0!important;line-height:1.4!important}
+
+/* On-demand camera augmentation; preserves the main site's petrol/gold/white palette. */
+.camera-mode-open{overflow:hidden!important}
+.camera-shell{display:none;position:fixed;inset:0;z-index:12000;overflow:auto;overscroll-behavior:contain;background:#092837;color:#fff;direction:rtl;font-family:var(--font-body)}
+.camera-shell.active{display:flex;flex-direction:column}
+.camera-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));background:#073c3e}
+.camera-heading{font-size:clamp(1rem,2vw,1.25rem);font-weight:800}
+.camera-shell button{font-family:inherit;cursor:pointer;line-height:1.3;touch-action:manipulation}
+.camera-close{width:42px;height:42px;background:#bd9540;border:0;border-radius:12px;color:#0b1d33;font:700 28px Arial!important;display:grid;place-items:center}
+.camera-view{position:relative;flex:1 1 300px;min-height:220px;max-height:76dvh;overflow:hidden;background:radial-gradient(circle at center,#13565d,#071b2c 85%)}
+.camera-video,.camera-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.camera-video{display:none;transform:scaleX(1);background:#0b1d33}
+.camera-photo{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0b1d33}
+.camera-shell.has-photo:not(.has-video) .camera-photo{display:block}
+.camera-shell.has-photo:not(.has-video) .camera-backdrop{display:none}
+.camera-help{margin:9px 0 0;padding:10px 12px;border-radius:12px;background:#e9f1ef;border:1px solid #cbded8;color:#113641;text-align:center;font-size:.84rem;line-height:1.7}
+.camera-help[hidden]{display:none!important}
+.camera-capture-input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.camera-shell .camera-tools .camera-retry{background:#bd9540;border-color:#bd9540;color:#0b1d33}
+.camera-shell .camera-tools .camera-retry[hidden]{display:none!important}
+
+.camera-shell.has-video .camera-video{display:block}
+.camera-shell.has-video .camera-backdrop{display:none}
+.camera-backdrop{background:radial-gradient(ellipse at 45% 38%,#16616a,#0b1d33 85%)}
+.camera-object{position:absolute;z-index:2;left:50%;top:46%;width:min(76vw,440px);height:min(66%,410px);max-height:460px;min-height:150px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;transform-origin:50% 50%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.36));will-change:transform}
+.camera-object:active{cursor:grabbing}
+.camera-object svg{width:100%!important;height:100%!important;display:block;max-width:100%;overflow:visible}
+.camera-chip{position:absolute;z-index:4;right:12px;top:10px;max-width:calc(100% - 24px);border-radius:12px;padding:5px 11px;background:rgba(8,29,45,.78);font-size:.82rem;text-wrap:balance}
+.camera-status{position:absolute;z-index:4;bottom:12px;right:12px;left:12px;text-align:center;color:#fff;background:rgba(8,29,45,.7);border-radius:10px;padding:7px 9px;font-size:.8rem}
+.camera-status:empty{display:none}
+.camera-control-deck{background:rgba(247,249,248,1);border-top:3px solid #bd9540;color:#0b1d33;padding:12px 14px max(16px,env(safe-area-inset-bottom));flex:0 0 auto}
+.camera-title-line{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 9px}.camera-title-line strong{color:#065952;font-size:1.04rem}.camera-title-line small{color:#607480;font-size:.76rem}
+.camera-tools{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.camera-tools button{border:1px solid #ccd5d5;background:#fff;color:#0b1d33;border-radius:10px;padding:9px 12px;font-size:.85rem;font-weight:700}
+.camera-tools button:active{background:#f0e5c8}
+.camera-tools .cam-xr-button{background:#065952;border-color:#065952;color:#fff}
+.camera-tools button[hidden]{display:none!important}
+.camera-particle-controls{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.cam-unit{border:1px solid #d1dbd9;background:#fff;border-radius:13px;text-align:center;padding:7px;min-width:98px}.cam-unit>span{display:block;color:#065952;font-weight:700;font-size:.78rem;margin-bottom:4px}
+.cam-count{display:flex;justify-content:center;align-items:center;gap:7px}.cam-count b{min-width:16px;font-size:1rem;color:#0b1d33}
+.cam-count button{width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:9px;background:#bd9540;font:700 22px/1 Arial,sans-serif!important;color:#0b1d33;text-align:center;padding:0}
+.cam-count button:last-child{background:#065952;color:#fff}
+.camera-action-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:10px}
+.camera-action-strip:empty{display:none}
+.camera-action-strip button{background:#fff;border:1px solid #cdd8d6;color:#123844;border-radius:10px;padding:7px 12px;font-size:.82rem;font-weight:700}
+.camera-action-strip button[aria-pressed="true"]{background:#076056;color:#fff;border-color:#076056}
+.camera-object .cam-cloud{animation:camElectronCloud 3.2s ease-in-out infinite alternate;transform-origin:180px 167px}
+.camera-object .cam-shell-dots{animation:camShellDrift 12s ease-in-out infinite alternate;transform-origin:180px 167px}
+.camera-object .cam-nucleus{animation:camNuclearTremor 4s ease-in-out infinite alternate;transform-origin:180px 167px}
+.camera-object .cam-bond-pair{animation:camBondGlow 1.75s ease-in-out infinite alternate}
+.camera-object .cam-molecule-motion{animation:camMoleculeVibration 2.7s ease-in-out infinite alternate;transform-origin:center}
+@keyframes camElectronCloud{to{opacity:.4;transform:scale(1.08) rotate(9deg)}}
+@keyframes camShellDrift{to{transform:rotate(16deg)}}
+@keyframes camNuclearTremor{to{transform:translate(.7px,-.7px)}}
+@keyframes camBondGlow{to{opacity:.35}}
+@keyframes camMoleculeVibration{to{transform:translate(0,-3px)}}
+@media(prefers-reduced-motion:reduce){.camera-object .cam-cloud,.camera-object .cam-shell-dots,.camera-object .cam-nucleus,.camera-object .cam-bond-pair,.camera-object .cam-molecule-motion{animation:none!important}}
+.camera-note{margin:9px 0 0;color:#536470;font-size:.75rem;text-align:center;line-height:1.45}
+@media(min-width:860px){.camera-shell{max-width:none}.camera-view{max-height:none}.camera-object{width:min(52vw,540px);height:min(65%,480px)}.camera-control-deck{padding:16px 25px 22px}}
+@media(max-width:390px){.camera-tools button{padding:7px 8px;font-size:.76rem}.cam-unit{min-width:88px}.camera-object{width:85vw;top:48%}}
+@media(max-height:620px){.camera-view{min-height:170px;flex-basis:220px}.camera-control-deck{padding-top:8px}.camera-note{display:none}}
+/* Controls for equation balancing: symmetrical spacing and consistent button direction. */
+.balance-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;align-items:stretch}
+.balance-steps .stepper-unit{min-width:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px}
+.stepper-unit small{margin:0;font-weight:700;font-size:.85rem}
+.stepper-unit b{font-size:1.15rem;line-height:1.4}
+.rx-stepper-buttons{display:flex;direction:rtl;justify-content:center;gap:12px;width:100%}
+.stepper-unit .rx-stepper-buttons button{width:39px;height:36px;margin:0;border-radius:10px;font:800 21px/1 Arial,sans-serif;color:#fff;background:#076056}
+.stepper-unit .rx-stepper-buttons button:first-child{background:#bd9540;color:#102535}
+.stepper-unit .rx-stepper-buttons button:disabled{opacity:.42;cursor:not-allowed}
+.rx-equation{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:center;gap:9px;direction:ltr;text-align:center;margin-top:13px;width:100%}
+.rx-equation-side{background:rgba(255,255,255,.44);border:1px solid rgba(3,78,75,.09);padding:15px 7px;border-radius:13px;color:var(--green);min-width:0}
+.rx-equation-side small{display:block;margin-top:8px;color:var(--muted);font-size:.7rem}
+.rx-equation-side .rx-chem{font-size:clamp(.9rem,2.8vw,1.4rem);font-weight:800;direction:ltr;line-height:1.7;unicode-bidi:plaintext;overflow-wrap:anywhere}
+.rx-equation-arrow{color:var(--gold);font-size:1.55rem;font-weight:900}
+.rx-atom-readout{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.rx-atom-readout span{padding:4px 9px;border-radius:10px;background:#edf4f1;color:#086056;font-size:.73rem}
+.camera-object .cam-reaction-badge{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);background:rgba(8,38,50,.88);color:white;border:1px solid #bd9540;border-radius:12px;padding:7px 12px;font-size:.83rem;white-space:nowrap;max-width:94%;pointer-events:none}
+.camera-static-caption{position:absolute;z-index:5;bottom:clamp(56px,12%,110px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);box-sizing:border-box;padding:8px 12px;background:rgba(8,38,50,.86);color:#fff;border:1px solid #bd9540;border-radius:12px;font-size:clamp(.73rem,2.8vw,.87rem);text-align:center;line-height:1.5;pointer-events:none;white-space:normal}
+.camera-static-caption:empty{display:none}
+.camera-object .cam-transfer-dot{position:absolute;top:38%;left:62%;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#bd9540;color:#102535;font-weight:900;animation:camTransferPath 2.4s ease-in-out infinite alternate;box-shadow:0 0 18px #bd954088}
+.camera-object .cam-reaction-transition{position:relative;width:100%;height:100%}
+.camera-object .cam-reaction-before,.camera-object .cam-reaction-after{position:absolute;inset:0}
+.camera-object .cam-reaction-before{animation:camBeforeDissolve 4.5s ease-in-out infinite alternate}
+.camera-object .cam-reaction-after{animation:camAfterForm 4.5s ease-in-out infinite alternate}
+.camera-object .cam-reaction-before svg,.camera-object .cam-reaction-after svg{width:100%;height:100%}
+@keyframes camTransferPath{to{left:27%;top:46%}}
+@keyframes camBeforeDissolve{0%,25%{opacity:1}75%,100%{opacity:.08}}
+@keyframes camAfterForm{0%,25%{opacity:.08}75%,100%{opacity:1}}
+.camera-object .cam-electron-arrow{animation:camElectronTransfer 1.8s ease-in-out infinite alternate}
+@keyframes camElectronTransfer{to{transform:translate(-28px,0);opacity:.55}}
+@media(max-width:420px){.balance-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.rx-equation{grid-template-columns:minmax(0,1fr);gap:4px}.rx-equation-side{padding:11px 5px}.rx-equation-arrow{transform:rotate(90deg);font-size:1.3rem;line-height:1.1}}
+/* عند وجود ثلاثة معاملات، تبقى بطاقاتها متجاورة داخل عرض الهاتف. */
+.balance-steps.rx-three{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(4px,1.3vw,10px)}
+.balance-steps.rx-three .stepper-unit{min-width:0;box-sizing:border-box;padding:9px 2px;gap:5px}
+.balance-steps.rx-three .stepper-unit small{font-size:clamp(.68rem,2.7vw,.86rem);overflow-wrap:anywhere;line-height:1.4}
+.balance-steps.rx-three .rx-stepper-buttons{gap:clamp(3px,1.2vw,9px)}
+.balance-steps.rx-three .rx-stepper-buttons button{flex:0 1 36px;min-width:28px;width:clamp(28px,8.2vw,36px);height:34px}
+/* عرض الكاميرا المباشر: بلا شاشة إعدادات، مع إظهار المساعدة عند حدوث خطأ فقط. */
+.camera-shell.camera-direct .camera-toolbar{position:absolute;top:0;right:0;left:0;z-index:7;background:linear-gradient(180deg,rgba(4,38,45,.9),rgba(4,38,45,.55))}
+.camera-shell.camera-direct .camera-view{min-height:100dvh;max-height:none;flex:1 1 auto}
+.camera-shell.camera-direct .camera-chip{top:78px}
+.camera-shell.camera-direct .camera-control-deck{display:none}
+.camera-shell.camera-direct.camera-failed .camera-view{min-height:48dvh;flex:1 1 48dvh}
+.camera-shell.camera-direct.camera-failed .camera-control-deck{display:block;padding:12px 14px max(16px,env(safe-area-inset-bottom))}
+.camera-shell.camera-direct.camera-failed .camera-title-line,
+.camera-shell.camera-direct.camera-failed .camera-particle-controls,
+.camera-shell.camera-direct.camera-failed .camera-action-strip,
+.camera-shell.camera-direct.camera-failed .camera-note{display:none}
+.camera-shell.camera-direct.camera-failed .camera-tools button:not([data-cam-action="retry"]):not([data-cam-action="photo"]){display:none}
+.camera-shell.camera-direct.camera-failed .camera-tools button[data-cam-action="photo"]{background:#bd9540;color:#0b1d33}
+/* عناصر التحكم تبقى في صف واحد على جميع قياسات الهواتف وفي عرض XR. */
+.atom-xr-bottom{box-sizing:border-box;max-width:100%;padding:9px clamp(5px,2vw,12px)}
+.atom-xr-controls{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:clamp(3px,1vw,7px);direction:rtl;flex-wrap:nowrap!important}
+.atom-xr-controls .xr-unit{box-sizing:border-box;min-width:0!important;width:100%;padding:5px 3px}
+.atom-xr-controls .xr-unit>span{font-size:clamp(10px,2.65vw,13px);white-space:nowrap}
+.atom-xr-controls .xr-pair{display:grid!important;grid-template-columns:minmax(24px,1fr) minmax(14px,auto) minmax(24px,1fr);gap:2px!important;width:100%;direction:rtl}
+.atom-xr-controls .xr-pair button{box-sizing:border-box;min-width:0!important;width:100%;min-height:32px!important;padding:0!important}
+.atom-xr-controls b{min-width:0;font-size:clamp(12px,3.3vw,16px)}
+.atom-xr-ui.active,.chem-ar-ui.active{pointer-events:auto;touch-action:none}
+.atom-xr-ui.active .atom-xr-top,.atom-xr-ui.active .atom-xr-bottom,.chem-ar-ui.active>*{touch-action:manipulation}
+.camera-object canvas.camera-gl-3d{display:block;width:100%;height:100%;background:transparent;position:absolute;inset:0;pointer-events:none}
+.camera-visual-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.camera-visual-fallback[hidden]{display:none!important}
+.camera-shell.camera-direct.is-atom:not(.camera-failed) .camera-control-deck{display:flex;flex-direction:column;position:fixed;bottom:0;left:0;right:0;z-index:8;box-sizing:border-box;padding:7px max(6px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));border-top:1px solid #bd9540;background:rgba(5,55,56,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.camera-shell.camera-direct.is-atom:not(.camera-failed) .camera-title-line,.camera-shell.camera-direct.is-atom:not(.camera-failed) .camera-action-strip,.camera-shell.camera-direct.is-atom:not(.camera-failed) .camera-note{display:none}
+.camera-shell.camera-direct.is-atom:not(.camera-failed) .camera-particle-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));direction:rtl;gap:clamp(3px,1vw,7px);margin:0}
+.camera-shell.camera-direct.is-atom:not(.camera-failed) .cam-unit{box-sizing:border-box;min-width:0;width:100%;padding:4px 2px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.9)}
+.camera-shell.camera-direct.is-atom:not(.camera-failed) .cam-unit>span{font-size:clamp(10px,2.65vw,13px);white-space:nowrap;margin-bottom:3px}
+.camera-shell.camera-direct.is-atom:not(.camera-failed) .cam-count{display:grid;grid-template-columns:minmax(24px,1fr) minmax(14px,auto) minmax(24px,1fr);gap:2px;width:100%;direction:rtl}
+.camera-shell.camera-direct.is-atom:not(.camera-failed) .cam-count button{box-sizing:border-box;width:100%;height:30px;min-width:0}
+.camera-shell.camera-direct.is-atom:not(.camera-failed) .cam-count b{min-width:0;font-size:clamp(12px,3.3vw,16px)}
+.camera-shell.camera-direct.is-atom:not(.camera-failed) .camera-tools{display:flex;gap:8px;margin-top:5px}
+.camera-shell.camera-direct.is-atom:not(.camera-failed) .camera-tools button:not([data-cam-action="smaller"]):not([data-cam-action="larger"]){display:none}
+.camera-shell.camera-direct.is-atom:not(.camera-failed) .camera-tools button{padding:4px 12px;background:#076056;color:#fff;border-color:#076056;font-size:.75rem}
+.camera-shell.camera-direct.is-atom:not(.camera-failed) .camera-object{top:43%;height:min(56%,380px)}
+
+/* أزرار التكبير أسفل شريط الجسيمات، بترتيب وأبعاد ثابتة على جميع الشاشات. */
+.camera-shell.camera-direct.is-atom:not(.camera-failed) .camera-particle-controls{
+  order:1;
+}
+.camera-shell.camera-direct.is-atom:not(.camera-failed) .camera-tools{
+  order:2;
+  direction:ltr;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:nowrap;
+  box-sizing:border-box;
+  width:100%;
+  gap:clamp(10px,3vw,18px);
+  padding-inline:clamp(10px,4vw,24px);
+  margin-top:clamp(8px,2vw,12px);
+}
+.camera-shell.camera-direct.is-atom:not(.camera-failed) .camera-tools button[data-cam-action="smaller"],
+.camera-shell.camera-direct.is-atom:not(.camera-failed) .camera-tools button[data-cam-action="larger"]{
+  box-sizing:border-box;
+  flex:0 1 clamp(90px,27vw,140px);
+  min-width:0;
+  min-height:34px;
+  margin:0;
+  padding:6px 10px;
+  white-space:nowrap;
+}
+.camera-shell.camera-direct.is-atom:not(.camera-failed) .camera-tools button[data-cam-action="smaller"]{
+  background:var(--green)!important;
+  border-color:var(--green)!important;
+  color:#fff!important;
+}
+.camera-shell.camera-direct.is-atom:not(.camera-failed) .camera-tools button[data-cam-action="larger"]{
+  background:var(--gold)!important;
+  border-color:var(--gold)!important;
+  color:var(--navy)!important;
+}
+.atom-xr-zoom{
+  direction:rtl;
+  align-items:center;
+  gap:clamp(10px,3vw,18px);
+  padding-inline:clamp(10px,4vw,24px);
+}
+.atom-xr-zoom button{
+  box-sizing:border-box;
+  flex:0 1 clamp(90px,27vw,140px);
+  min-width:0;
+  margin:0;
+}
+.atom-xr-zoom #atomXRZoomIn{
+  background:var(--gold);
+  color:var(--navy);
+}
+.atom-xr-zoom #atomXRZoomOut{
+  background:var(--green);
+  color:#fff;
+}
+
+/* Ariam — توحيد الخط المحلي في جميع واجهات الموقع والبطاقات والكاميرا. */
+body,button,input,textarea,select,option,.camera-shell,.camera-shell button,
+.panel,.nav-item,.periodic,.element-cell,.atom-xr-ui,.chem-ar-ui,
+.nuclear-track svg text,svg text{
+  font-family:var(--font-body);
+}
+
+/* التسلسل البصري: عناوين البطاقات ذهبية، وعناوين المحتوى خضراء، والشروح أهدأ. */
+.panel-title h3{
+  font-family:var(--font-heading);
+  color:var(--gold);
+  font-weight:900;
+  line-height:1.35;
+}
+.panel-body .subcard>h4,.panel-body .activity-heading h4,
+.panel-body .nuclear-track h4,.panel-body .model-mini h4{
+  color:var(--green);
+  font-family:var(--font-heading);
+  font-weight:900;
+}
+.panel-body .section-intro,.panel-body .activity-heading p,
+.panel-body .activity-note,.panel-body .atom-model-label small{
+  font-weight:400;
+  line-height:1.75;
+}
+
+/* تناسب شارة العدد الذري ورمز العنصر مع عرض بطاقة الذرة دون أن تمس أزرار العرض. */
+.atom-model-card.ar-upgraded{container-type:inline-size}
+.atom-model-card.ar-upgraded .atom-isotope-badge{
+  right:clamp(7px,2cqw,15px);
+  top:clamp(8px,2cqw,14px);
+  max-width:48%;
+  min-width:0;
+  gap:clamp(3px,1cqw,6px);
+  padding:clamp(5px,1.4cqw,9px) clamp(6px,1.8cqw,12px);
+  white-space:nowrap;
+}
+.atom-model-card.ar-upgraded .atom-isotope-badge strong{
+  font-size:clamp(1.05rem,5.4cqw,1.8rem);
+  flex-shrink:0;
+}
+.atom-model-card.ar-upgraded .atom-isotope-badge .nuclide-num{
+  font-size:clamp(.60rem,2.3cqw,.75rem);
+  flex-shrink:0;
+}
+.atom-model-card.ar-upgraded .atom-isotope-badge small{
+  font-size:clamp(.52rem,1.8cqw,.6rem);
+  margin-right:0;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.atom-model-card.ar-upgraded .zoom-controls{
+  left:clamp(7px,2cqw,12px);
+  top:clamp(8px,2cqw,12px);
+  gap:clamp(3px,1cqw,6px);
+}
+.atom-model-card.ar-upgraded .zoom-controls button{
+  width:clamp(25px,8cqw,32px);
+  height:clamp(25px,8cqw,32px);
+  font-size:clamp(.86rem,3cqw,1.1rem);
+}
+.atom-model-card.ar-upgraded .atom-model-label{
+  max-width:calc(100% - 25px);
+}
+
+/* ناقص أخضر الهوية، وموجب ذهبي؛ في العرض المباشر وفي الواقع المعزز الأصلي. */
+.atom-xr-controls .xr-pair button[data-xr-step="-1"],
+.camera-shell .cam-count button[data-cam-step="-1"],
+.camera-shell .camera-tools button[data-cam-action="smaller"],
+.chem-ar-ui #chemARSmaller{
+  background:var(--green)!important;
+  border-color:var(--green)!important;
+  color:#fff!important;
+}
+
+/* الصفحة الرئيسية: الأقسام في الشريط السفلي فقط، مع استثمار كامل الارتفاع المتاح. */
+.app-shell{
+  display:flex;
+  flex-direction:column;
+  height:100dvh;
+  min-height:0;
+  overflow:hidden;
+  padding-bottom:var(--dock-reserved,112px);
+}
+.topbar{flex:0 0 auto}
+.hero{
+  flex:1 1 auto;
+  min-height:0;
+  height:100%;
+}
+.hero-copy,.hero-orbit{min-height:0}
+
+/* تُقاس الهوامش الفعلية لشريط الأقسام، فتطابقها نافذة النشاط دون تغطيته. */
+.overlay{
+  top:max(12px,env(safe-area-inset-top));
+  right:var(--dock-right,14px);
+  bottom:var(--dock-reserved,112px);
+  left:var(--dock-left,14px);
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  padding:0;
+  border-radius:var(--xl);
+}
+.overlay .panel{
+  width:100%;
+  height:100%;
+  min-height:0;
+  max-height:100%;
+  margin:0;
+  align-self:stretch;
+}
+.bottom-nav{z-index:110}
+
+@media(max-width:820px){
+  .app-shell{
+    padding:clamp(9px,1.6dvh,16px) 14px var(--dock-reserved,108px);
+    gap:clamp(7px,1.1dvh,13px);
+  }
+  .topbar{padding:5px 4px 4px}
+  .hero{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(0,1.18fr) minmax(0,.82fr);
+    gap:clamp(8px,1.4dvh,14px);
+  }
+  .hero-copy{
+    padding:clamp(14px,3dvh,26px);
+    border-radius:var(--xl);
+  }
+  .hero h2{font-size:clamp(1.55rem,6.5vw,2.35rem);line-height:1.14}
+  .hero-copy>p:not(.eyebrow){
+    font-size:clamp(.82rem,3.4vw,1rem);
+    line-height:1.55;
+    margin-top:clamp(6px,1.4dvh,13px);
+  }
+  .eyebrow{margin-bottom:clamp(5px,1.2dvh,10px)}
+  .hero-orbit{min-height:0}
+}
+
+@media(max-width:360px){
+  .app-shell{padding-inline:10px}
+  .hero{grid-template-rows:minmax(0,1.25fr) minmax(0,.75fr)}
+  .hero-copy{padding:clamp(11px,2.3dvh,17px)}
+  .hero h2{font-size:clamp(1.38rem,6.7vw,1.75rem)}
+  .hero-copy>p:not(.eyebrow){font-size:clamp(.76rem,3.55vw,.9rem);line-height:1.42}
+}
+
+/* في النوافذ القصيرة جدًا نُبقي المحتوى قابلًا للوصول بدل قصّه. */
+@media(max-height:540px){
+  .app-shell{min-height:540px;height:auto;overflow:visible}
+  .hero{min-height:350px}
+}
+
