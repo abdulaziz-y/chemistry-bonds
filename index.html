@@ -4,36 +4,37 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#065952" />
-<title>مختبر الروابط الكيميائية والتفاعلات الذرية</title>
+<meta name="ariam-build" content="20261129-r6-zoom-layout" />
+<title>مختبر الرابطة الأيونية والرابطة التساهمية</title>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
 
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="assets/css/styles.css?v=20261129-r6-zoom-layout" />
 </head>
 <body>
 <div class="ambient one"></div><div class="ambient two"></div>
 <main class="app-shell">
 <header class="topbar"><div class="brand"><div class="brand-mark"><i class="fa-solid fa-atom"></i></div><div><h1>مختبر الروابط الكيميائية</h1><p>تعلّم الكيمياء بالتجربة والاكتشاف</p></div></div><div class="status-pill"><span class="status-dot"></span> المختبر جاهز للتجربة</div></header>
-<section class="hero"><div class="hero-copy glass"><p class="eyebrow">رحلة داخل العالم الذري</p><h2>اكتشف كيف <span>تتحد الذرات</span> لتصنع عالمنا.</h2><p>عدّل مكوّنات الذرة، استكشف النظائر والتحلل الإشعاعي، كوّن الروابط، ثم اختبر فهمك في مختبر تفاعلي آمن.</p></div><div class="hero-orbit glass"><div class="atom-symbol">2p</div></div></section>
-<section class="quick-grid"><button class="quick-card" data-open="atom"><i class="fa-solid fa-atom"></i><span>مختبر الذرة</span></button><button class="quick-card" data-open="ionic"><i class="fa-solid fa-link"></i><span>الرابطة الأيونية</span></button><button class="quick-card" data-open="covalent"><i class="fa-solid fa-share-nodes"></i><span>التساهمية</span></button><button class="quick-card" data-open="reaction"><i class="fa-solid fa-flask-vial"></i><span>التفاعلات</span></button><button class="quick-card" data-open="quiz"><i class="fa-solid fa-clipboard-check"></i><span>الاختبار</span></button></section>
+<section class="hero"><div class="hero-copy glass"><p class="eyebrow">رحلة داخل العالم الذري</p><h2>اكتشف كيف <span>تتحد الذرات</span> لتصنع عالمنا.</h2><p>عدّل مكوّنات الذرة، واستكشف كيف تتكوّن الرابطة الأيونية والرابطة التساهمية، ثم اختبر فهمك في مختبر تفاعلي آمن.</p></div><div class="hero-orbit glass"><div class="atom-symbol">2p</div></div></section>
 </main>
 <div class="overlay" id="overlay" aria-hidden="true"><section class="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"><header class="panel-header"><div class="panel-title"><i id="panelIcon" class="fa-solid fa-atom"></i><h3 id="panelTitle">مختبر الذرة</h3></div><div class="panel-head-tools"><div id="atomHeaderTabs"></div><button class="close-btn" id="closePanel" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button></div></header><div class="panel-body" id="panelBody"></div><div class="panel-footer-controls" id="panelFooterControls"></div></section></div>
 <div class="toast" id="toast" role="status"><div class="toast-icon"><i class="fa-solid fa-check"></i></div><div><strong id="toastTitle">أحسنت</strong><span id="toastText">تم تنفيذ التجربة بنجاح.</span></div></div><div class="celebration" id="celebration"></div>
-<nav class="bottom-nav"><button class="nav-item" data-open="atom"><i class="fa-solid fa-atom"></i><span>الذرة</span></button><button class="nav-item" data-open="ionic"><i class="fa-solid fa-link"></i><span>الأيونية</span></button><button class="nav-item" data-open="covalent"><i class="fa-solid fa-share-nodes"></i><span>التساهمية</span></button><button class="nav-item" data-open="reaction"><i class="fa-solid fa-flask-vial"></i><span>التفاعلات</span></button><button class="nav-item" data-open="quiz"><i class="fa-solid fa-clipboard-check"></i><span>الاختبار</span></button></nav>
+<nav class="bottom-nav"><button class="nav-item" data-open="atom" aria-label="مختبر الذرة"><i class="fa-solid fa-atom"></i><span>مختبر الذرة</span></button><button class="nav-item" data-open="periodic" aria-label="الجدول الدوري"><i class="fa-solid fa-table-cells"></i><span>الجدول الدوري</span></button><button class="nav-item" data-open="ionic"><i class="fa-solid fa-link"></i><span>الأيونية</span></button><button class="nav-item" data-open="covalent"><i class="fa-solid fa-share-nodes"></i><span>التساهمية</span></button><button class="nav-item" data-open="quiz"><i class="fa-solid fa-clipboard-check"></i><span>الاختبار</span></button></nav>
 
 <div id="atomXRUI" class="atom-xr-ui" aria-hidden="true">
   <div class="atom-xr-top"><strong id="arAtomLabel">استوديو الواقع المعزز · بناء الذرة</strong><button id="atomXREnd" type="button">إنهاء AR ×</button></div>
   <div class="atom-xr-bottom"><p id="arAtomHint">حرّك الهاتف ببطء لاكتشاف سطح، ثم اضغط على مكانه لتثبيت الذرة.</p>
     <div class="atom-xr-controls">
-      <div class="xr-unit"><span>بروتون</span><div class="xr-pair"><button data-xr-count="protons" data-xr-step="-1">−</button><b>1</b><button data-xr-count="protons" data-xr-step="1">+</button></div></div>
-      <div class="xr-unit"><span>نيوترون</span><div class="xr-pair"><button data-xr-count="neutrons" data-xr-step="-1">−</button><b>0</b><button data-xr-count="neutrons" data-xr-step="1">+</button></div></div>
-      <div class="xr-unit"><span>إلكترون</span><div class="xr-pair"><button data-xr-count="electrons" data-xr-step="-1">−</button><b>1</b><button data-xr-count="electrons" data-xr-step="1">+</button></div></div>
+      <div class="xr-unit"><span>بروتون</span><div class="xr-pair"><button data-xr-count="protons" data-xr-step="1">+</button><b>1</b><button data-xr-count="protons" data-xr-step="-1">−</button></div></div>
+      <div class="xr-unit"><span>نيوترون</span><div class="xr-pair"><button data-xr-count="neutrons" data-xr-step="1">+</button><b>0</b><button data-xr-count="neutrons" data-xr-step="-1">−</button></div></div>
+      <div class="xr-unit"><span>إلكترون</span><div class="xr-pair"><button data-xr-count="electrons" data-xr-step="1">+</button><b>1</b><button data-xr-count="electrons" data-xr-step="-1">−</button></div></div>
     </div>
     <div class="atom-xr-zoom"><button id="atomXRZoomIn">تكبير +</button><button id="atomXRZoomOut">تصغير −</button></div>
   </div>
 </div>
 
-<script src="script.js"></script>
+<script src="assets/js/camera.js?v=20261128-r5-modular" defer></script>
+<script src="assets/js/lab.js?v=20261128-r5-modular" defer></script>
 </body>
 </html>

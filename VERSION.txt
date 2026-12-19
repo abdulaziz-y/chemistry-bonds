@@ -1,0 +1,3 @@
+Ariam release: 20261129-r6-zoom-layout
+Package layout: index.html at ZIP root
+Changes verified: r5 visuals and functionality retained; camera zoom controls below particle controls, zoom-in on the right in gold, zoom-out on the left in green, with consistent spacing on mobile screens.
